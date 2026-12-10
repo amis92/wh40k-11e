@@ -5,14 +5,20 @@ on:
     types: [opened, edited]
   issue_comment:
     types: [created]
+
+# Read-only by default; the job below grants what the reusable workflow asks for.
+permissions:
+  contents: read
+
 jobs:
   report:
     permissions:
       issues: write
       contents: write
       pull-requests: write
-    uses: WarHub/muster/.github/workflows/report-check.yml@main
+    # A reusable workflow is not covered by actions.lock, so it is pinned to a commit here.
+    uses: WarHub/muster/.github/workflows/report-check.yml@f1fc2f31bf344a7bd019af8a06728e4ede514d12 # main
     with:
       data-source: "github:BSData/wh40k-11e" # ← repo-specific: your org/repo[@ref]
     # secrets:
-    #   pr-token: ${{ secrets.MUSTER_PR_TOKEN }}  # optional: lets the promotion PR trigger CI checks
+    #   pr_token: ${{ secrets.MUSTER_PR_TOKEN }}  # optional: lets the promotion PR trigger CI checks
