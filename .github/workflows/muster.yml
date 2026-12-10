@@ -2,23 +2,30 @@ name: muster
 on:
   pull_request:
     branches: [main, muster-fixtures, json-to-yaml]
+
+# Read-only by default; the job below asks for the one write it needs.
 permissions:
   contents: read
-  pull-requests: write
+
 jobs:
   muster:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write  # sticky comment with the report
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
+      # A branch ref: actions.lock pins it to a commit.
       - uses: WarHub/muster@main
         id: muster
         with:
           base-ref: ${{ github.event.pull_request.base.sha }}
       - name: Comment blast radius on PR
         if: always()
-        uses: marocchino/sticky-pull-request-comment@v2
+        uses: marocchino/sticky-pull-request-comment@v3.0.5
         with:
           header: muster
           path: muster-report.md

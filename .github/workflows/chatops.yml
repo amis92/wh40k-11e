@@ -3,18 +3,31 @@ name: ChatOps
 on:
   issue_comment:
     types: [created]
+
+# Read-only by default. Commands are dispatched with the SLASH_COMMAND_DISPATCH_TOKEN secret,
+# never with the workflow token.
+permissions:
+  contents: read
+
 jobs:
   dispatch:
     runs-on: ubuntu-latest
     if: startsWith(github.event.comment.body, '/')
+    permissions:
+      contents: read
+      issues: write         # reaction on the comment that carries the command
+      pull-requests: write  # same, when the comment is on a pull request
     steps:
       - name: Checkout ChatOps repo
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7.0.1
         with:
           repository: BSData/chatops
           path: chatops
+          persist-credentials: false
+      # Who may run which command is decided by chatops/commands.json; a command without its
+      # own setting needs write access (the action's default).
       - name: /command dispatch
-        uses: peter-evans/slash-command-dispatch@v3
+        uses: peter-evans/slash-command-dispatch@v5.0.2
         with:
           token: ${{ secrets.SLASH_COMMAND_DISPATCH_TOKEN }}
           config-from-file: chatops/commands.json
