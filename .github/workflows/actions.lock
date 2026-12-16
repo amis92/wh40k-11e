@@ -21,6 +21,6 @@ dependencies:
         repo_id: 223043916
     'warhub/muster@main':
         ref: 'main'
-        commit: 'sha1-f1fc2f31bf344a7bd019af8a06728e4ede514d12'
+        commit: 'sha1-94a515b7742e823b62adedfcbc709216ece30b66'
         owner_id: 6566852
         repo_id: 1298949094

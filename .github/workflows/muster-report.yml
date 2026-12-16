@@ -17,7 +17,7 @@ jobs:
       contents: write
       pull-requests: write
     # A reusable workflow is not covered by actions.lock, so it is pinned to a commit here.
-    uses: WarHub/muster/.github/workflows/report-check.yml@f1fc2f31bf344a7bd019af8a06728e4ede514d12 # main
+    uses: WarHub/muster/.github/workflows/report-check.yml@94a515b7742e823b62adedfcbc709216ece30b66 # main
     with:
       data-source: "github:amis92/wh40k-11e" # ← repo-specific: your org/repo[@ref]
     # secrets:
